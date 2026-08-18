@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 4.2)
+project(bite_size_chell C)
+
+set(CMAKE_C_STANDARD 11)
+
+add_executable(bite_size_chell
+        src/main.c
+        src/read_eval_print_loop/repl.c
+        src/read_eval_print_loop/repl.h
+        src/utils/status.h)

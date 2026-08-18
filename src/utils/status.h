@@ -1,0 +1,18 @@
+#ifndef BITE_SIZE_CHELL_STATUS_H
+#define BITE_SIZE_CHELL_STATUS_H
+
+/**
+ * @brief Represents the exit status codes for shell operations.
+ */
+typedef enum {
+    OK = 0,
+
+    // system messages
+
+    // warnings
+
+    // errors
+    ERR_FGETS_FAIL = 300
+} shell_status;
+
+#endif //BITE_SIZE_CHELL_STATUS_H

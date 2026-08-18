@@ -1,0 +1,9 @@
+# IDEs y Editores
+.idea/
+
+# Archivos de compilación de CMake
+build/
+cmake-build-debug/
+
+# Documentación para mi mismo
+docs/self/
