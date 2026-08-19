@@ -1,22 +1,29 @@
 #include <stdio.h>
 
 #include "repl.h"
-#include "../utils/status.h"
+#include "../utils/shell_status.h"
+#include "../utils/str_sanitizer.h"
 
 int repl(void) {
     char arg_buffer[MAX_CHAR_COUNT];
 
-    fputs("-> ", stdout);
-    fflush(stdout);                                                     // flush in case of a terminal not printing until newline
+    while (1) {
+        int shell_status = 0;
 
-    while (fgets(arg_buffer, sizeof(arg_buffer), stdin) != NULL) {    // if fgets returns NULL it's either EOF or a read error
-        fputs("-> ", stdout);
-        fflush(stdout);
+        fputs("chell$-> ", stdout);
+        fflush(stdout);                                             // flush in case the terminal awaits for a line jump
+
+        if (fgets(arg_buffer, MAX_CHAR_COUNT, stdin) == NULL) {
+            break;
+        }
+
+        shell_status = sanitize_string(arg_buffer);                                // remove line jumps from the string
     }
 
     if (feof(stdin)) {
         return OK;
-    } else {
-        return ERR_FGETS_FAIL;
     }
+
+    fputs("[ERROR] fgets returned NULL", stderr);
+    return ERR_FGETS_FAIL;
 }

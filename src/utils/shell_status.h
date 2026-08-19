@@ -12,7 +12,8 @@ typedef enum {
     // warnings
 
     // errors
-    ERR_FGETS_FAIL = 300
+    ERR_FGETS_FAIL = 300,
+    ERR_NULL_PTR = 301
 } shell_status;
 
 #endif //BITE_SIZE_CHELL_STATUS_H
