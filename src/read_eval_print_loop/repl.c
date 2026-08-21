@@ -1,11 +1,14 @@
 #include <stdio.h>
+#include <string.h>
 
 #include "repl.h"
 #include "../utils/shell_status.h"
 #include "../utils/str_sanitizer.h"
+#include "../utils/str_chk_overflow.h"
 
 int repl(void) {
     char raw_arg_buffer[MAX_CHAR_COUNT];                            // small project, doesn't need dynamic memory... yet
+    shell_status status = OK;
 
     while (1) {
         fputs("chell$-> ", stdout);
@@ -18,7 +21,13 @@ int repl(void) {
             return ERR_FGETS_FAIL;
         }
 
-        shell_status status = sanitize_string(raw_arg_buffer);      // remove line jumps from the string
+        status = check_string_overflow(raw_arg_buffer);             // make sure the string doesn't overflow
+
+        if (status != OK) {
+            return status;
+        }
+
+        status = sanitize_string(raw_arg_buffer);                  // remove line jumps from the string
 
         if (status != OK) {
             return status;

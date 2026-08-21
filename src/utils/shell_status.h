@@ -10,6 +10,7 @@ typedef enum {
     // system messages
 
     // warnings
+    WARN_TOO_MANY_CHARS = 200,
 
     // errors
     ERR_FGETS_FAIL = 300,

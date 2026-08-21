@@ -9,4 +9,6 @@ add_executable(bite_size_chell
         src/read_eval_print_loop/repl.h
         src/utils/shell_status.h
         src/utils/str_sanitizer.c
-        src/utils/str_sanitizer.h)
+        src/utils/str_sanitizer.h
+        src/utils/str_chk_overflow.c
+        src/utils/str_chk_overflow.h)
