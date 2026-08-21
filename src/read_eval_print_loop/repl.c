@@ -23,6 +23,11 @@ int repl(void) {
 
         status = check_string_overflow(raw_arg_buffer);             // make sure the string doesn't overflow
 
+        if (status == WARN_TOO_MANY_CHARS) {
+            fputs("[chell:WARN] Too much characters, please shorten your prompt!\n", stderr);
+            continue;
+        }
+
         if (status != OK) {
             return status;
         }
@@ -32,5 +37,7 @@ int repl(void) {
         if (status != OK) {
             return status;
         }
+
+        printf("%s\n", raw_arg_buffer);
     }
 }

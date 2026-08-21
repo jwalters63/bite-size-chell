@@ -2,7 +2,7 @@
 #define BITE_SIZE_CHELL_REPL_H
 
 /** @brief Maximum number of characters allowed in the input buffer. */
-#define MAX_CHAR_COUNT 1024
+#define MAX_CHAR_COUNT 10
 
 /**
  * @brief Starts the Read, Eval, Print Loop of the shell.

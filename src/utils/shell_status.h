@@ -11,6 +11,7 @@ typedef enum {
 
     // warnings
     WARN_TOO_MANY_CHARS = 200,
+    WARN_EARLY_EOF = 201,
 
     // errors
     ERR_FGETS_FAIL = 300,

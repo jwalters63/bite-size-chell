@@ -6,6 +6,9 @@
 /** @brief the amount of characters the function clears the buffer by. */
 #define DISCARD_BUFFER_SIZE 64
 
+// todo: documentar
+shell_status check_within_limits(const char *string);
+
 /**
  * @param string
  *
