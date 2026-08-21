@@ -5,25 +5,23 @@
 #include "../utils/str_sanitizer.h"
 
 int repl(void) {
-    char arg_buffer[MAX_CHAR_COUNT];
+    char raw_arg_buffer[MAX_CHAR_COUNT];                            // small project, doesn't need dynamic memory... yet
 
     while (1) {
-        int shell_status = 0;
-
         fputs("chell$-> ", stdout);
         fflush(stdout);                                             // flush in case the terminal awaits for a line jump
 
-        if (fgets(arg_buffer, MAX_CHAR_COUNT, stdin) == NULL) {
-            break;
+        if (fgets(raw_arg_buffer, MAX_CHAR_COUNT, stdin) == NULL) {
+            if (feof(stdin)) {
+                return OK;
+            }
+            return ERR_FGETS_FAIL;
         }
 
-        shell_status = sanitize_string(arg_buffer);                                // remove line jumps from the string
-    }
+        shell_status status = sanitize_string(raw_arg_buffer);      // remove line jumps from the string
 
-    if (feof(stdin)) {
-        return OK;
+        if (status != OK) {
+            return status;
+        }
     }
-
-    fputs("[ERROR] fgets returned NULL", stderr);
-    return ERR_FGETS_FAIL;
 }
