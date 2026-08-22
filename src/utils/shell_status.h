@@ -2,7 +2,12 @@
 #define BITE_SIZE_CHELL_STATUS_H
 
 /**
- * @brief Represents the exit status codes for shell operations.
+ * @brief Exit/return status codes shared across all shell modules.
+ *
+ * Ranges are reserved by category to make new codes easy to place and
+ * to avoid collisions as the shell grows: 0 for success, 1xx reserved
+ * for system messages, 2xx for warnings (recoverable, loop continues),
+ * 3xx for errors (fatal, loop terminates).
  */
 typedef enum {
     OK = 0,

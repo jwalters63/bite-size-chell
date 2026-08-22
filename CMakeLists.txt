@@ -10,5 +10,5 @@ add_executable(bite_size_chell
         src/utils/shell_status.h
         src/utils/str_sanitizer.c
         src/utils/str_sanitizer.h
-        src/utils/str_chk_overflow.c
-        src/utils/str_chk_overflow.h)
+        src/utils/str_flush_overflow.c
+        src/utils/str_flush_overflow.h)

@@ -1,7 +1,7 @@
 #include <string.h>
 #include <stdio.h>
 
-#include "str_chk_overflow.h"
+#include "str_flush_overflow.h"
 #include "../read_eval_print_loop/repl.h"
 
 shell_status check_within_limits(const char *string) {
@@ -11,11 +11,8 @@ shell_status check_within_limits(const char *string) {
     return WARN_TOO_MANY_CHARS;
 }
 
-shell_status check_string_overflow(const char *string) {
+shell_status flush_string_overflow(const char *string) {
     if (check_within_limits(string) == OK) {
-        if (feof(stdin)) {
-            clearerr(stdin); // todo: no es urgente pero moverla pq es un checker, no deberia tener efectos secundarios
-        }
         return OK;
     }
 

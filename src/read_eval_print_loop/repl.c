@@ -4,7 +4,7 @@
 #include "repl.h"
 #include "../utils/shell_status.h"
 #include "../utils/str_sanitizer.h"
-#include "../utils/str_chk_overflow.h"
+#include "../utils/str_flush_overflow.h"
 
 int repl(void) {
     char raw_arg_buffer[MAX_CHAR_COUNT];                            // small project, doesn't need dynamic memory... yet
@@ -21,7 +21,11 @@ int repl(void) {
             return ERR_FGETS_FAIL;
         }
 
-        status = check_string_overflow(raw_arg_buffer);             // make sure the string doesn't overflow
+        status = flush_string_overflow(raw_arg_buffer);
+
+        if (feof(stdin)) {
+            clearerr(stdin);
+        }
 
         if (status == WARN_TOO_MANY_CHARS) {
             fputs("[chell:WARN] Too much characters, please shorten your prompt!\n", stderr);
